@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stars Narxini Hisoblash</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <h1>⭐ Stars Narxini Hisoblash</h1>
+        
+        <div class="input-group">
+            <label for="starsAmount">Stars miqdorini kiriting:</label>
+            <input type="number" id="starsAmount" min="1" placeholder="Masalan: 100" autocomplete="off">
+        </div>
+        
+        <button class="calculate-btn" onclick="calculatePrice()">
+            Hisoblash
+        </button>
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Hisoblanmoqda...</p>
+        </div>
+        
+        <div id="result" class="result">
+            <div id="starsCount" class="stars-count" style="display: none;"></div>
+            
+            <div class="price-section" style="display: block;">
+                <h4>1 Star narxi:</h4>
+                <div class="price-item">
+                    <span class="currency">🇺🇿 UZS:</span>
+                    <span id="priceUZS" class="amount">230 so'm</span>
+                </div>
+                <div class="price-item">
+                    <span class="currency">🇺🇸 USD:</span>
+                    <span id="priceUSD" class="amount">$0.0181</span>
+                </div>
+                <div class="price-item">
+                    <span class="currency">🇷🇺 RUB:</span>
+                    <span id="priceRUB" class="amount">₽1.4375</span>
+                </div>
+            </div>
+            
+            <div class="price-section" id="umumiy" style="display: none;">
+                <h4>Umumiy narx:</h4>
+                <div class="price-item" onclick="copyToClipboard(document.getElementById('totalUZS').textContent)">
+                    <span class="currency">🇺🇿 UZS:</span>
+                    <span id="totalUZS" class="amount"></span>
+                </div>
+                <div class="price-item" onclick="copyToClipboard(document.getElementById('totalUSD').textContent)">
+                    <span class="currency">🇺🇸 USD:</span>
+                    <span id="totalUSD" class="amount"></span>
+                </div>
+                <div class="price-item" onclick="copyToClipboard(document.getElementById('totalRUB').textContent)">
+                    <span class="currency">🇷🇺 RUB:</span>
+                    <span id="totalRUB" class="amount"></span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px; color: #718096; font-size: 0.9em;">
+                💡 Narxni nusxalash uchun ustiga bosing
+            </div>
+        </div>
+        
+        <div id="error" class="error" style="display: none;"></div>
+    </div>
+
+    <script src="{{ url_for('static', path='/js/script.js') }}"></script>
+</body>
+</html> 
